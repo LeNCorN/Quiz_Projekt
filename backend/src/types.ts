@@ -1,5 +1,5 @@
-export enum EnumAppMode {
-  DEV = 'development',
-  PROD = 'production',
-  TEST = 'test',
+export enum EnumAppMode{
+    DEV = 'development',
+    PROD = 'production',
+    TEST = 'test',
 }

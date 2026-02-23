@@ -4,54 +4,54 @@ import { CreateQuizDto, TUpdateQuizDto } from './quiz.dto';
 
 @Injectable()
 export class QuizService {
-  constructor(private readonly prisma: PrismaService) {}
+    constructor(private readonly prisma: PrismaService) {}
 
-  quizFindAll(page: number, limit: number) {
-    const skip = (page - 1) * limit;
-    return this.prisma.quiz.findMany({
-      skip,
-      take: limit,
-      include: {
-        questions: true,
-      },
-    });
-  }
-
-  async quizGetById(id: number) {
-    const quiz = await this.prisma.quiz.findUnique({
-      where: { id },
-      include: {
-        questions: true,
-      },
-    });
-
-    if (!quiz) {
-      throw new NotFoundException(`Quiz with ID ${id} not found`);
+    quizFindAll(page: number, limit: number) {
+        const skip = (page - 1) * limit;
+        return this.prisma.quiz.findMany({
+            skip,
+            take: limit,
+            include: {
+                questions: true,
+            },
+        });
     }
 
-    return quiz;
-  }
+    async quizGetById(id: number) {
+        const quiz = await this.prisma.quiz.findUnique({
+            where: { id },
+            include: {
+                questions: true,
+            },
+        });
 
-  quizCreate(dto: CreateQuizDto) {
-    return this.prisma.quiz.create({
-      data: dto,
-    });
-  }
+        if (!quiz) {
+            throw new NotFoundException(`Quiz with ID ${id} not found`);
+        }
 
-  async quizUpdate(id: number, dto: TUpdateQuizDto) {
-    await this.quizGetById(id);
+        return quiz;
+    }
 
-    return this.prisma.quiz.update({
-      where: { id },
-      data: dto,
-    });
-  }
+    quizCreate(dto: CreateQuizDto) {
+        return this.prisma.quiz.create({
+            data: dto,
+        });
+    }
 
-  async quizDelete(id: number) {
-    await this.quizGetById(id);
+    async quizUpdate(id: number, dto: TUpdateQuizDto) {
+        await this.quizGetById(id);
 
-    return this.prisma.quiz.delete({
-      where: { id },
-    });
-  }
+        return this.prisma.quiz.update({
+            where: { id },
+            data: dto,
+        });
+    }
+
+    async quizDelete(id: number) {
+        await this.quizGetById(id);
+
+        return this.prisma.quiz.delete({
+            where: { id },
+        });
+    }
 }
